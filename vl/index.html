@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Dinah 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  text-align: center;
+  position: relative;
+}
+
+/* Background Image */
+body {
+  background: url("background.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Dark overlay */
+body::before {
+  content: "";
+  position: absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 0;
+}
+
+/* Make text above overlay */
+h1, p, button, #letter {
+  position: relative;
+  z-index: 1;
+}
+
+h1 { color: white; font-size: 44px; }
+p { color: white; font-size: 22px; max-width: 520px; line-height: 1.5; }
+
+button {
+  font-size: 22px;
+  padding: 14px 32px;
+  margin: 10px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+#yes { background: white; color: #ff004f; font-weight: bold; }
+#no { background: black; color: white; position: absolute; }
+
+#letter {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+#letterContent {
+  background: white;
+  color: #ff004f;
+  padding: 35px;
+  border-radius: 20px;
+  width: 85%;
+  max-width: 450px;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: float 4s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Dinah 💕</h1>
+<p>
+Dinah, every smile of yours lingers in my thoughts,<br>
+and every moment with you feels like a promise waiting to be kept.<br><br>
+Would you be my Valentine? ❤️
+</p>
+
+<div>
+  <button id="yes" onclick="showLetter()">Yes ❤️</button>
+  <button id="no">No 💔</button>
+</div>
+
+<div id="letter">
+  <div id="letterContent">
+    <h2>My Dearest Dinah 💖</h2>
+    <p>
+      The world feels gentler when you’re around.
+      Your smile quiets my loudest thoughts,
+      and your presence turns ordinary moments into memories I want to keep forever.
+    </p>
+    <p>
+      I don’t promise perfection — only honesty,
+      effort, and a heart that chooses you every day.
+    </p>
+    <p><strong>Will you be my Valentine? 🌹</strong></p>
+    <button onclick="finalMessage()">Always ❤️</button>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://files.catbox.moe/7q1p6h.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+function moveNo() {
+  noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+}
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+function showLetter() {
+  document.getElementById("letter").style.display = "flex";
+  document.getElementById("music").play();
+}
+
+function finalMessage() {
+  document.body.innerHTML = `
+    <div style="position: relative; z-index:1; color:white; text-align:center; padding:50px;">
+      <h1 style="font-size:48px;">Dinah, You Said YES! 💘</h1>
+      <p style="font-size:24px; line-height:1.6; max-width:600px; margin:20px auto;">
+        Dinah, in this moment, everything feels brighter.<br>
+        Your laughter, your smile, your heart… it’s all mine to cherish.<br>
+        Today isn’t just Valentine’s Day, it’s the start of our forever. ❤️
+      </p>
+    </div>`;
+}
+
+function createHeart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * window.innerWidth + "px";
+  h.style.bottom = "0px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 4000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
